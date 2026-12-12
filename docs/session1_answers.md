@@ -29,4 +29,4 @@ Model: gemini-3.1-flash-lite (via the OpenAI-compatible endpoint)
 
 ## Task 4: a real question the file can't answer
 
-"<when the clinic opens?>"
+"<Do you accept my insurance company?>"
