@@ -14,7 +14,7 @@ class LLMProvider:
             api_key=settings.api_key,
             base_url=settings.base_url,
             timeout=settings.timeout_seconds,
-            max_retries=settings.max_retries,  # the SDK retries 429/5xx and connection errors
+            max_retries=settings.max_retries,  
         )
 
     def complete(self, messages: list[dict]) -> str:
@@ -23,7 +23,7 @@ class LLMProvider:
                 model=settings.model, messages=messages
             )
         except APIError as e:
-            logger.error("LLM call failed: %s", e, exc_info=True)  # technical detail goes to the log
+            logger.error("LLM call failed: %s", e, exc_info=True)  
             raise LLMError("The assistant is unavailable right now. Please try again in a minute.") from e
 
         text = response.choices[0].message.content

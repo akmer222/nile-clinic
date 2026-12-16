@@ -39,3 +39,15 @@ One message in -> service builds the prompt -> provider calls the LLM -> one ans
 - Why layers: every smell has one owner, and every layer can be tested alone.
 - Rules: calls flow one way. Services never import FastAPI.
 - Cost: more files, but everything has one place.
+
+## 9. API Contract
+
+| Endpoint           | Success | Errors                                                                          |
+| ------------------ | ------- | ------------------------------------------------------------------------------- |
+| GET /health        | 200     | -                                                                               |
+| POST /chat         | 200     | 422 invalid input, 503 LLM unavailable                                          |
+| GET /doctors       | 200     | 422                                                                             |
+| POST /appointments | 201     | 404 doctor not found, 409 slot taken or doctor not available, 422 invalid input |
+
+Error shape (every error, no exceptions):
+{"error": {"code": "not_found", "message": "Doctor 99 not found"}}

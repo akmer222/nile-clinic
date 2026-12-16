@@ -10,7 +10,7 @@ EXIT_WORDS = {"exit", "quit"}
 
 
 def handle_line(service: ClinicService, text: str) -> str | None:
-    """Logic only: takes the text, returns the reply (or None if the text is empty)."""
+    
     text = text.strip()
     if not text:
         return None

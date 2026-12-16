@@ -13,4 +13,4 @@ class ClinicService:
             {"role": Role.SYSTEM.value, "content": system_prompt(self._clinic_info)},
             {"role": Role.USER.value, "content": question},
         ]
-        return self._provider.complete(messages)  # returns the answer, never prints
+        return self._provider.complete(messages)  

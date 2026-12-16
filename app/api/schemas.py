@@ -1,0 +1,43 @@
+import datetime as dt
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+
+
+class ChatResponse(BaseModel):
+    answer: str
+
+
+class DoctorOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    specialty: str
+    days: list[str]
+    start: dt.time
+    end: dt.time
+    fee: int
+
+
+class AppointmentRequest(BaseModel):
+    doctor_id: int = Field(gt=0)
+    date: dt.date
+    time: dt.time
+    patient_name: str = Field(min_length=2, max_length=60)
+    phone: str  # deliberately loose for now: Task 4 shows why that's a problem
+
+
+class AppointmentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    doctor_id: int
+    doctor_name: str
+    date: dt.date
+    time: dt.time
+    patient_name: str
+    phone: str
