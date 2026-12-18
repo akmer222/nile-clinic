@@ -28,7 +28,7 @@ class AppointmentRequest(BaseModel):
     date: dt.date
     time: dt.time
     patient_name: str = Field(min_length=2, max_length=60)
-    phone: str  # deliberately loose for now: Task 4 shows why that's a problem
+    phone: str = Field(pattern=r"^01[0125]\d{8}$")
 
 
 class AppointmentOut(BaseModel):

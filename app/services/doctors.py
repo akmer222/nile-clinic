@@ -23,8 +23,8 @@ DOCTORS = [
 
 
 class DoctorService:
-    def list_doctors(self) -> list[Doctor]:
-        return list(DOCTORS)
+    def list_doctors(self, max_fee: int | None = None) -> list[Doctor]:
+        return [d for d in DOCTORS if max_fee is None or d.fee <= max_fee]
 
     def get(self, doctor_id: int) -> Doctor:
         for doctor in DOCTORS:
