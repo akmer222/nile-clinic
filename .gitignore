@@ -2,3 +2,5 @@
 .venv/
 logs/
 __pycache__/
+data/uploads/
+demo_output.txt

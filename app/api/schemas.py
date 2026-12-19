@@ -41,3 +41,11 @@ class AppointmentOut(BaseModel):
     time: dt.time
     patient_name: str
     phone: str
+
+class DocumentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    document_id: str
+    filename: str
+    sections: int
+    chunks: int

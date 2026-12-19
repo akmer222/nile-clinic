@@ -18,3 +18,14 @@ class NotFoundError(AppError):
 
 class ConflictError(AppError):
     code = "conflict"
+
+class FileTooLargeError(AppError):
+    code = "file_too_large"
+
+
+class UnsupportedFileError(AppError):
+    code = "unsupported_file"
+
+
+class UnreadableFileError(AppError):
+    code = "unreadable_file"

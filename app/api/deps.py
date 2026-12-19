@@ -1,23 +1,22 @@
-from functools import lru_cache
+from fastapi import Request
 
-from app.core.config import settings
-from app.providers.llm import LLMProvider
 from app.services.booking import BookingService
 from app.services.clinic import ClinicService
 from app.services.doctors import DoctorService
+from app.services.documents import DocumentService
 
 
-@lru_cache
-def get_doctor_service() -> DoctorService:
-    return DoctorService()
+def get_doctor_service(request: Request) -> DoctorService:
+    return request.app.state.doctors
 
 
-@lru_cache
-def get_booking_service() -> BookingService:
-    return BookingService(get_doctor_service())
+def get_booking_service(request: Request) -> BookingService:
+    return request.app.state.booking
 
 
-@lru_cache
-def get_clinic_service() -> ClinicService:
-    clinic_info = settings.clinic_info_path.read_text(encoding="utf-8")
-    return ClinicService(LLMProvider(), clinic_info)
+def get_clinic_service(request: Request) -> ClinicService:
+    return request.app.state.clinic
+
+
+def get_document_service(request: Request) -> DocumentService:
+    return request.app.state.documents

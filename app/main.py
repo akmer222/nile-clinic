@@ -24,9 +24,6 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     setup_logging()
 
-    if not settings.api_key:  # fail fast, at startup
-        sys.exit("GEMINI_API_KEY is missing. Add it to .env")
-
     clinic_info = settings.clinic_info_path.read_text(encoding="utf-8")
     service = ClinicService(LLMProvider(), clinic_info)
 

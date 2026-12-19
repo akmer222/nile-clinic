@@ -1,15 +1,29 @@
-import logging
-
+import structlog
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.core.errors import AppError, ConflictError, LLMError, NotFoundError
+from app.core.errors import (
+    AppError,
+    ConflictError,
+    FileTooLargeError,
+    LLMError,
+    NotFoundError,
+    UnreadableFileError,
+    UnsupportedFileError,
+)
 
-logger = logging.getLogger(__name__)
+log = structlog.get_logger(__name__)
 
-STATUS = {NotFoundError: 404, ConflictError: 409, LLMError: 503}
+STATUS = {
+    NotFoundError: 404,
+    ConflictError: 409,
+    FileTooLargeError: 413,
+    UnsupportedFileError: 415,
+    UnreadableFileError: 422,
+    LLMError: 503,
+}
 
 
 def error_response(status: int, code: str, message: str) -> JSONResponse:
@@ -32,5 +46,5 @@ def register_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def unexpected_handler(request: Request, exc: Exception):
-        logger.error("Unhandled error", exc_info=exc)
+        log.error("unhandled_error", exc_info=exc)
         return error_response(500, "internal_error", "Something went wrong")
