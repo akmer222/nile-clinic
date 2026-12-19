@@ -26,5 +26,10 @@ class Settings(BaseSettings):
     chunk_size: int = 800
     chunk_overlap: int = 120
 
+    # Session 6: PostgreSQL and safe booking
+    database_url: str = "postgresql+psycopg://clinic:clinic@localhost:5432/clinic"
+    use_row_lock: bool = True  # leave True; False is only for the "what if there is no lock?" experiment
+    seed_days: int = 14  # how many days ahead slots are created
+
 
 settings = Settings()

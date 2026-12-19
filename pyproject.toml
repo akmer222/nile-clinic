@@ -8,10 +8,12 @@ dependencies = [
     "fastapi[standard]>=0.168.1",
     "httpx>=0.29.0",
     "openai>=3.68.0",
+    "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
     "pypdf>=7.4.2",
     "python-dotenv>=1.2.4",
     "python-multipart>=0.0.37",
+    "sqlalchemy>=2.1.10",
     "structlog>=26.1.0",
     "uvicorn>=0.58.0",
 ]

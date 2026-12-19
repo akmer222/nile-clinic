@@ -1,7 +1,11 @@
 from dataclasses import dataclass
 from datetime import time
 
+from sqlalchemy.orm import Session
+
 from app.core.errors import NotFoundError
+from app.db.models import Doctor as DoctorRow
+from app.repositories.doctors import DoctorRepository
 
 
 @dataclass(frozen=True)
@@ -15,22 +19,22 @@ class Doctor:
     fee: int
 
 
-# Temporary in-memory data. Sessions 5-6 move this to a database.
-DOCTORS = [
-    Doctor(1, "Dr. Adel", "Internal Medicine", ("Sunday", "Tuesday", "Thursday"), time(17, 0), time(21, 0), 450),
-    Doctor(2, "Dr. Mona", "Dermatology", ("Saturday", "Monday"), time(14, 0), time(18, 0), 350),
-]
+def _to_doctor(row: DoctorRow) -> Doctor:
+    return Doctor(row.id, row.name, row.specialty, tuple(row.days.split(",")), row.start_time, row.end_time, row.fee)
 
 
 class DoctorService:
+    def __init__(self, session: Session) -> None:
+        self._doctors = DoctorRepository(session)
+
     def list_doctors(self, max_fee: int | None = None) -> list[Doctor]:
-        return [d for d in DOCTORS if max_fee is None or d.fee <= max_fee]
+        return [_to_doctor(row) for row in self._doctors.list_all(max_fee)]
 
     def get(self, doctor_id: int) -> Doctor:
-        for doctor in DOCTORS:
-            if doctor.id == doctor_id:
-                return doctor
-        raise NotFoundError(f"Doctor {doctor_id} not found")
+        row = self._doctors.get(doctor_id)
+        if row is None:
+            raise NotFoundError(f"Doctor {doctor_id} not found")
+        return _to_doctor(row)
 
     def list_specialties(self) -> list[str]:
-        return sorted({d.specialty for d in DOCTORS})
+        return sorted({row.specialty for row in self._doctors.list_all()})

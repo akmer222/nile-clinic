@@ -1,0 +1,23 @@
+# PostgreSQL for local development.   Start: docker compose up -d     Stop: docker compose down
+# The named volume "pgdata" keeps the data when the container is removed.
+# To wipe the data on purpose:  docker compose down -v
+services:
+  db:
+    image: postgres:16
+    container_name: nile-clinic-db
+    environment:
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: clinic   # development only; use a real secret anywhere else
+      POSTGRES_DB: clinic
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic -d clinic"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
